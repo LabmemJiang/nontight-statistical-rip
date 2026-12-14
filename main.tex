@@ -1,0 +1,916 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\urlstyle{same}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathbb K}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\UU}{\mathcal U}
+\DeclareMathOperator{\tr}{Tr}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\diag}{diag}
+
+\title[Statistical restricted isometry beyond tight frames]
+  {Nontight frames can outperform all tight frames for statistical restricted isometry}
+\author{Kenan Jiang}
+\date{}
+\subjclass[2020]{Primary 42C15, Secondary 15B52, 60B20, 94A12}
+\keywords{Statistical restricted isometry, unit norm frame, random subframe, Gram matrix, Gaussian comparison}
+\hypersetup{pdftitle={Nontight frames can outperform all tight frames for statistical restricted isometry},
+  pdfauthor={Kenan Jiang}}
+
+\begin{document}
+
+\begin{abstract}
+For a unit norm frame, consider the fraction of $k$-column
+submatrices whose Gram eigenvalues all lie in $[1-\delta,1+\delta]$.
+We give open sets of limiting dimension and sampling ratios where
+this fraction tends to one for deterministic real nontight frames
+and to zero uniformly over all real and complex tight frames.
+Both bounds are exponential. For $k/n\to0.387$ and
+$m/n\to0.4927$ this holds for $0.9965\le\delta<\delta_*$,
+where the tight-frame threshold $\delta_*$ is about $0.99992274581$.
+Before normalizing columns we give each group of three or four
+columns a constant row and share the remaining rows across groups.
+Gaussian comparison controls both spectral edges. We prove the
+tight-frame obstruction directly for sampling without replacement.
+\end{abstract}
+\maketitle
+
+\section{Success on a random set of columns}
+
+Let $F$ be an $m\times n$ matrix of full row rank over
+$\K=\R$ or $\C$, with each column of norm one. For a uniformly
+chosen $k$-element subset $S$ of $[n]=\{1,\ldots,n\}$ let $F_S$
+be the matrix of the selected columns. With $G=F^*F$ write
+$G_S=F_S^*F_S$ for the corresponding principal submatrix.
+The statistical restricted isometry success probability is
+\begin{equation}\label{eq:prob}
+ \begin{aligned}
+  \mathcal P(F,k,\delta)
+   &=\Pr_S\{\|G_S-I_k\|\le\delta\}\\
+   &=\Pr_S\{1-\delta\le\lambda_{\min}(G_S),\
+                     \lambda_{\max}(G_S)\le1+\delta\}.
+ \end{aligned}
+\end{equation}
+The operator norm tests both edges on the same $S$, including any
+zero eigenvalues. A frame is tight if $FF^*=c_n I_m$, $c_n=n/m$.
+Let $\mathcal P^{\rm tight}_{\K}(n,m,k,\delta)$ be the supremum
+of \eqref{eq:prob} over unit norm tight frames.
+
+We take the performance measure from Haikin, Gavish, Mixon and
+Zamir \cite[(3.10)--(3.11)]{HGMZ}, who ask about optimizing the
+fraction of successful subsets over frames. We show that imposing
+tightness can change the limiting optimum from one to zero.
+Throughout the main result let
+\[
+ \frac{k}{n}\to p,\qquad \frac{m}{n}\to\gamma,\qquad
+             0<p<\gamma<1/2,\qquad c=1/\gamma .
+\]
+In particular $p$ is the fraction of all columns retained.
+Define
+\begin{equation}\label{eq:edge}
+ \ell_\pm=(\sqrt{1-p}\pm\sqrt{p(c-1)})^2,\qquad
+ \delta_*=2\sqrt{p(1-p)(c-1)}+p(c-2).
+\end{equation}
+Here $p+\gamma<1$ and
+$\delta_*=\ell_+-1>1-\ell_-$, so the upper edge determines the
+tight-frame threshold. We will prove directly the obstruction
+for $\delta<\delta_*$.
+
+\begin{table}[t]
+\caption{Parameters of the separation. The threshold column is
+rounded to eleven decimal places. Every other entry is exact,
+and $\delta_*-\delta_0>g$.}
+\label{tab:pairs}
+\centering
+\begin{tabular}{ccrrrrr}
+\hline
+Case & $q$ & $p$ & $\gamma$ & $\delta_0$ & $\delta_*$ & $g$\\
+\hline
+A & 4 & 0.46  & 0.49916497 & 0.9992  & 0.99999998865 & 0.0007999\\
+B & 3 & 0.387 & 0.4927     & 0.9965  & 0.99992274581 & 0.00342\\
+C & 4 & 0.4   & 0.4973     & 0.9887  & 0.98944461249 & 0.00074\\
+D & 4 & 0.385 & 0.497      & 0.98367 & 0.98369528292 & 0.000025\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{theorem}\label{th:main}
+Fix any row of Table~\ref{tab:pairs} and any sequence of integer
+dimensions with the indicated limiting ratios. Then
+$0<\delta_0<\delta_*<1$. There is a sequence $F_n$ of deterministic
+real unit norm frames of full row rank, nontight for all large $n$,
+and a constant $\kappa>0$ such that for every fixed
+$\delta\in[\delta_0,\delta_*)$ and both scalar fields,
+\begin{align}
+ \mathcal P(F_n,k,\delta)&\ge1-\e^{-\kappa n},\label{eq:good}\\
+ \mathcal P^{\rm tight}_{\K}(n,m,k,\delta)&\le
+                       \e^{-\kappa_\delta n}\label{eq:bad}
+\end{align}
+for some $\kappa_\delta>0$ and all sufficiently large $n$.
+For each row the conclusion persists on an open neighborhood of
+$(p,\gamma)$ with the same $\delta_0$ and with $\delta_*$ evaluated
+at the new ratios.
+\end{theorem}
+
+The parameter $q$ is the group size. By monotonicity one sequence
+works for the entire interval in \eqref{eq:good}. The proof
+selects a row space separately at each dimension.
+
+\subsection*{Context}
+The tight-frame transition in the strict regimes is given in
+\cite[Theorem~1.1]{J}. Its proof of the necessary bound uses a
+truncated Schur complement. Section~\ref{sec:tight} couples
+ordinary complex resolvents at two consecutive sample sizes.
+No assumption about a spectral limit is needed.
+For background, coherence-based sufficient conditions for statistical
+restricted isometry are given in \cite{BMW}. The MANOVA behavior of
+random subframes is studied in \cite{HZG}, and \cite[Theorem~1]{EWB}
+bounds the first few nontrivial moments under independent erasures.
+Kunisky \cite[Theorems~1.7 and~1.9]{Ku} gives hypotheses for
+convergence of empirical spectral distributions of projection
+products. An empirical distribution can miss exceptional eigenvalues
+that decide \eqref{eq:prob}.
+
+The ETF optimality proposal in \cite[(11.6)]{HGMZ} concerns the
+unrestricted optimum. An equiangular tight frame (ETF), whenever
+available, is included in \eqref{eq:bad}. Thus along any sequence
+of ETF dimensions approaching one of our ratio pairs, ETFs would
+fail to attain the unrestricted asymptotic optimum for these
+tolerances.
+In applying the definition we also distinguish it from the display
+in \cite[(11.3)]{HGMZ}, which places success below the smaller edge
+deviation. By \eqref{eq:prob} success is nondecreasing in $\delta$
+and requires the larger deviation to be at most $\delta$.
+
+\subsection*{Idea of the construction}
+Split the columns into groups of size $q$. On the constant direction
+of each group put a deterministic weight $L$. In the orthogonal
+complement of all those directions place one random projection
+with a larger weight $H$. The dimension seen by that projection
+drops by one each time an entire group is selected. This controls
+the largest eigenvalue. At the lower edge we keep the number of
+selected coordinates in \emph{each} group. An inverse on the selected
+space turns the lower bound into an upper bound on a complementary
+random subspace. A single Gaussian comparison suffices for both
+estimates. Its proof and the two applications occupy
+Sections~\ref{sec:gaussian} and~\ref{sec:group}.
+Section~\ref{sec:cert} gives the exact parameters.
+Appendix~\ref{app:limit} identifies a limitation of these two tests.
+
+\section{A uniform obstruction for tight frames}\label{sec:tight}
+
+We use the following bounded differences estimate on the set of
+subsets of a given size. If $f(S)$ changes by at most $C$ when
+one selected index is exchanged with an unselected one, then
+\begin{equation}\label{eq:bd}
+ \Pr\{|f(S)-\E f(S)|\ge t\}\le 2\exp(-t^2/(2kC^2)).
+\end{equation}
+Indeed, expose an ordered sample without replacement one index at
+a time. Conditional on the past, interchange two possible next
+labels throughout the remainder of the sample. This couples the
+two completions so that the final sets coincide or differ by one
+exchange. Each increment of the conditional expectation martingale
+is therefore bounded by $C$ in absolute value. The bounded
+differences inequality gives \eqref{eq:bd}, cf.~\cite{McD}.
+
+\begin{proposition}\label{prop:tight}
+Let $G=c_n P$ for any real or complex orthogonal projection $P$
+of rank $m$ in dimension $n$. For fixed $1\le u<\ell_+$ there
+are $\eta,a>0$ such that, uniformly in $P$, a uniform $k$-set $T$
+satisfies
+\[
+ \Pr\{\#\{\lambda(G_T)>u\}<\eta n\}\le \e^{-an}
+\]
+for all large $n$. Eigenvalues are counted with multiplicity.
+No diagonal constraint on $P$ is needed.
+\end{proposition}
+
+\begin{proof}
+It suffices to show that
+$\rho_n=k^{-1}\E\#\{\lambda(G_T)>u\}$ is bounded away from zero
+uniformly. The count changes by at most one in an exchange,
+by interlacing with the common submatrix of size $k-1$.
+The assertion then follows from \eqref{eq:bd} and $k/n\to p>0$.
+
+Suppose along a subsequence there are projections with
+$\rho_n\to0$. Choose $\max\{u,\ell_-\}<z<\ell_+$. We have
+$\ell_+<c$ by Cauchy--Schwarz, with equality possible only at
+$p=1-\gamma$. Put
+\[
+ h=(\rho_n+1/n)^{1/5},\qquad \zeta=z+\ii h,\qquad
+ R_J=(\zeta I-G_J)^{-1}.
+\]
+Draw $i$ uniformly from $T$ and write $S=T\setminus\{i\}$.
+Equivalently draw a uniform $(k-1)$-set $S$ and then $i$ uniformly
+from its complement. The Schur complement gives
+\begin{equation}\label{eq:schur}
+ b=(R_T)_{ii},\qquad
+ a=\zeta-G_{ii}-G_{iS}R_S G_{Si},\qquad ab=1 .
+\end{equation}
+Both $|a|$ and $|b|$ are $O(1/h)$ since $\|G\|=c_n=O(1)$.
+
+Let $\nu_i$ be the spectral probability measure of $G_T$ at $e_i$.
+For $w_i=\nu_i((u,\infty))$ we have $\E w_i=\rho_n$, so
+$\Pr\{w_i>h^2\}\le h^3$. On the complementary event set
+\[
+ b_0=\int_{[0,u]}\frac{d\nu_i(x)}{z-x},\qquad
+                 \frac{1-h^2}{z}\le b_0\le\frac1{z-u}.
+\]
+The contribution of $(u,\infty)$ to $b$ has modulus at most
+$w_i/h\le h$. The remaining part differs from $b_0$ by at most
+$h/(z-u)^2$. Hence $b=b_0+O(h)$ and $a=b_0^{-1}+O(h)$.
+On the exceptional event define $b_0=1$. Its contribution to the
+expectations of $a,b$ is $O(h^2)$. Passing to a further subsequence
+gives positive real limits $A=\lim\E a$, $B=\lim\E b$ satisfying
+\begin{equation}\label{eq:ab}
+                     AB\ge1
+\end{equation}
+by Cauchy--Schwarz applied to $\sqrt{b_0}$ and its reciprocal.
+
+Average \eqref{eq:schur} over the missing index. Since $G^2=c_nG$
+and $\tr G=n$, we obtain
+\begin{equation}\label{eq:mean}
+ \E a=\zeta-1-\frac1{n-k+1}\E\tr R_S(c_nG_S-G_S^2).
+\end{equation}
+Indeed $\sum_{i\notin S}G_{Si}G_{iS}=c_nG_S-G_S^2$, and the
+unconditional distribution of $i$ is uniform on $[n]$.
+By interlacing,
+\[
+ |\tr R_T-\tr R_S|\le (1+\pi)/h .
+\]
+One eigenvalue contributes at most $1/h$. The other differences
+span disjoint intervals up to endpoints, so their sum in modulus
+is bounded by the total variation
+$\int_\R |\,\zeta-x\,|^{-2}dx=\pi/h$.
+As $nh\to\infty$ and $\E\tr R_T=k\E b$, it follows that
+$n^{-1}\E\tr R_S\to pB$.
+
+Using $\E\tr G_S=k-1$ and
+\[
+ \frac{x(c_n-x)}{\zeta-x}
+   =\frac{\zeta(c_n-\zeta)}{\zeta-x}+x+\zeta-c_n
+\]
+in \eqref{eq:mean} yields
+\[
+             (1-p)A=(1-2p)z-1+pc-pz(c-z)B .
+\]
+Multiplication by $B$ and \eqref{eq:ab} imply
+\[
+       pz(c-z)B^2-[(1-2p)z-1+pc]B+1-p\le0 .
+\]
+The leading coefficient is positive and the discriminant is
+$(z-\ell_-)(z-\ell_+)<0$ by \eqref{eq:edge}. This contradiction
+proves the proposition.
+\end{proof}
+
+For a unit norm tight frame, $P=F^*F/c_n$ is a projection of
+rank $m$. Taking $u=1+\delta$ proves \eqref{eq:bad}.
+
+\section{A trace bound for a random subspace}\label{sec:gaussian}
+
+We give the Gaussian comparison argument behind the projection
+estimates. It is a form of Gordon's comparison and escape through
+a mesh \cite{G85,G88}. The trace formulation will let us use
+only rational operations for checking all strict margins.
+
+\begin{lemma}\label{lem:avoid}
+Let $V$ be uniformly distributed on the Grassmannian of subspaces
+of codimension $r$ in $\R^M$, $1\le r<M$. Let $C$ be symmetric
+and $D$ positive definite. Suppose for constants $K,\eta>0$ that
+\begin{align}
+ \|D^{-1}\|&\le K,\qquad \tr D^{-1}\le r-\eta M,\label{eq:trace}\\
+ x^*Dx&\le1\quad\text{if}\quad \|x\|=1,\ x^*Cx\ge1 .\label{eq:cover}
+\end{align}
+Then for some $\alpha>0$ depending only on $K,\eta$,
+\[
+       \Pr\{\exists x\in V,\ \|x\|=1,\ x^*Cx\ge1\}
+                          \le 2\e^{-\alpha M}.
+\]
+In particular one may test \eqref{eq:trace} with
+\begin{equation}\label{eq:D}
+ D=\frac{I-w C}{1-w},\qquad
+                0<w<1,\quad w\lambda_{\max}(C)<1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal T$ be the compact set of unit vectors with $x^*Cx\ge1$.
+We may assume it is nonempty. Take independent standard real Gaussian
+arrays $Z,g,h,g_0$ of sizes $r\times M,r,M,1$, respectively.
+Then $\ker Z$ has the distribution of $V$. For $x\in\mathcal T$
+and $y$ on the unit sphere of $\R^r$ compare
+\[
+           X_{xy}=y^*Zx+g_0,\qquad Y_{xy}=y^*g+x^*h .
+\]
+The covariance difference at $(x,y),(x',y')$ is
+\[
+ \Cov(X_{xy},X_{x'y'})-\Cov(Y_{xy},Y_{x'y'})
+            =(1-x^*x')(1-y^*y')\ge0.
+\]
+It vanishes whenever $x=x'$.
+
+First use finite nets in both sets. For a smooth nondecreasing
+function $0\le f\le1$ with bounded derivatives consider
+\[
+            \Phi(B)=\prod_x\left(1-\prod_y(1-f(B_{xy}))\right).
+\]
+Mixed derivatives between different rows are nonnegative.
+For $B(t)=\sqrt t X+\sqrt{1-t}\,Y$ Gaussian integration by parts
+in the independent standard coordinates gives, for $0<t<1$,
+\[
+ \frac{d}{dt}\E\Phi(B(t))
+ =\frac12\sum_{\mu,\nu}(\Cov X-\Cov Y)_{\mu\nu}
+                  \E\partial_{\mu\nu}\Phi(B(t))\ge0 .
+\]
+Here $\mu,\nu$ range over pairs of indices. In fact differentiating
+the first term of $B(t)$ contributes the covariance of $X$ since
+the derivative hitting $\partial_\mu\Phi$ contributes $\sqrt t$,
+and the second term gives the negative covariance of $Y$.
+Take $f$ tending to the indicator of $(0,\infty)$.
+This compares the probabilities that every row has a positive
+entry. As the nets become dense, continuity on compact sets gives
+convergence of the minimum of the row maxima. Both limiting
+variables have no atom at zero, by the independent additive terms
+$g_0$ and $\|g\|$ respectively. Taking complements gives
+\begin{align*}
+ \tfrac12\Pr\{\ker Z\cap\mathcal T\ne\varnothing\}
+ &\le \Pr\{\min_{x\in\mathcal T}\|Zx\|+g_0\le0\}\\
+ &\le \Pr\{\|g\|\le\sup_{x\in\mathcal T}(-x^*h)\}\\
+ &\le \Pr\{\|g\|^2\le h^*D^{-1}h\}.
+\end{align*}
+The last step uses \eqref{eq:cover} and Cauchy--Schwarz.
+
+Write $\lambda_i$ for the eigenvalues of $D^{-1}$.
+The final probability is at most
+\[
+          (1+2s)^{-r/2}\prod_{i=1}^M (1-2s\lambda_i)^{-1/2}
+                     \qquad (0<s<1/(2K))
+\]
+by exponential Markov and the Gaussian integral. For sufficiently
+small $s>0$ the logarithm is
+$s(\tr D^{-1}-r)+O_K(Ms^2)$. Choose a fixed $s$ small in terms
+of $K,\eta$ and use \eqref{eq:trace}. Finally \eqref{eq:D} implies
+positive definiteness and \eqref{eq:cover} directly.
+\end{proof}
+
+For a subspace $E$ let $P_E$ denote its orthogonal projection.
+A useful special case is the following.
+
+\begin{corollary}\label{cor:compression}
+Let $\dim V/M\to f$ and $\dim E/M\to g$, with $V$ Haar and $E$
+fixed in each dimension. For $0<w<R<1$ set
+\begin{equation}\label{eq:U}
+       \UU(f,g,R,w)=1-f-(1-w)\left(1+\frac{gw}{R-w}\right).
+\end{equation}
+If $\UU(f,g,R,w)>0$, then $\|P_V|_E\|^2<R$ except on an event
+of probability at most $\e^{-\alpha M}$ for all large $M$,
+for some $\alpha>0$.
+\end{corollary}
+\begin{proof}
+Use $C=P_E/R$ in \eqref{eq:D}. Then $D^{-1}$ has eigenvalues
+$1-w$ on $E^\perp$ and $(1-w)R/(R-w)$ on $E$.
+The limit of $(r-\tr D^{-1})/M$ is \eqref{eq:U}.
+Conclude by $\|P_E|_V\|=\|P_V|_E\|$, absorbing the factor two
+by decreasing $\alpha$.
+\end{proof}
+
+With a strict margin the bound is uniform for dimension fractions
+in a sufficiently small fixed neighborhood of $(f,g)$. In
+particular we may condition on an independent choice of $E$.
+The same observation applies to Lemma~\ref{lem:avoid} when
+$C,D$ are specified by the conditioning and the trace and norm
+bounds are uniform.
+
+\section{One random subspace shared by groups of columns}\label{sec:group}
+
+Fix an integer $q\ge2$ with $q\gamma>1$ and choose $L$ such that
+\begin{equation}\label{eq:weights}
+       b=\frac{q\gamma-1}{q-1},\qquad H=\frac{q-L}{q\gamma-1},
+             \qquad 0<L<c<H .
+\end{equation}
+Choose $0<e<L$. For $0\le j\le q$ put
+\begin{equation}\label{eq:occupancy}
+ \pi_j=\binom qj p^j(1-p)^{q-j},\quad
+ u=\frac{qp-p^q}{q-1},\qquad d=\frac{qp-1+(1-p)^q}{q-1}.
+\end{equation}
+We first state a sufficient condition in terms of these parameters.
+
+\begin{proposition}\label{prop:construct}
+Suppose there are $w_+,w_-$ satisfying
+\begin{align}
+ &0<w_+<L/H,\qquad
+        \Delta_+=\UU(b,u,L/H,w_+)>0,\label{eq:plus}\\
+ &0<w_-<1,\qquad h=H(1-w_-)-e>0,\label{eq:lower-weight}\\
+ &\Delta_-=b-(1-w_-)\left[1+w_-H\left(\frac d h+
+   \frac1{q-1}\sum_{j=1}^{q-1}
+   \frac{\pi_j(q-j)}{h(q-j)+(L-e)j}\right)\right]>0 .\label{eq:minus}
+\end{align}
+If $\delta_0\in(0,1)$ and $0<\eta<1$ obey
+\begin{equation}\label{eq:normalized}
+             1-\delta_0<\frac e{1+\eta},\qquad
+                    \frac L{1-\eta}<1+\delta_0 ,
+\end{equation}
+then there exist deterministic real unit norm frames $F_n$ of full
+row rank satisfying $\mathcal P(F_n,k,\delta_0)\ge1-\e^{-\kappa n}$
+for some $\kappa>0$ and all large $n$. They can be chosen so that
+\begin{equation}\label{eq:defect}
+       \frac1n\tr|F_nF_n^*-c_nI_m|\longrightarrow
+                         \frac{2(c-L)}q>0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First let $n=qN$ and partition $[n]$ into $N$ groups of size $q$.
+Let $P$ be the block diagonal projection with each block
+$\one_q\one_q^*/q$, where $\one_q$ is the vector of ones. Define
+\[
+        W=\ran(I-P),\qquad M=\dim W=(q-1)N.
+\]
+Choose a Haar subspace $V$ of dimension $m-N$ in $W$, independently
+of the column set. Write $Q$ for its orthogonal projection extended
+by zero on $W^\perp$. Thus $(m-N)/M\to b$. Stack an orthonormal
+row basis of $\ran P$ multiplied by $\sqrt L$ above an orthonormal
+row basis of $V$ multiplied by $\sqrt H$. The resulting $F_0$ has
+full row rank and
+\begin{equation}\label{eq:G0}
+             G_0=F_0^*F_0=LP+HQ,\qquad
+           F_0F_0^*=\diag(LI_N,HI_{m-N}).
+\end{equation}
+In particular $\|F_0\|^2=H$. We will normalize its columns after
+choosing the subspace.
+
+\subsection*{The selected coordinates}
+Let $E=\operatorname{span}\{e_i:i\in S\}$ and let $j_i$ count
+the selected coordinates in group $i$. Write $\widehat\pi_j$ for
+the fraction of groups of count $j$. We have
+\[
+ \E\widehat\pi_j
+    =\binom qj\binom{n-q}{k-j}\bigg/\binom nk
+                   \longrightarrow\pi_j .
+\]
+One exchange changes at most two group counts. Applying
+\eqref{eq:bd} to $N\widehat\pi_j$ and taking a union bound shows
+that all the frequencies lie in any prescribed fixed neighborhood
+of their limits except with probability $\e^{-\Omega(n)}$.
+Here and below this notation denotes an upper bound $\e^{-\alpha n}$
+for some fixed $\alpha>0$ and all large $n$.
+The argument uses no independence among group counts.
+
+The image $U=(I-P)E$ loses one dimension in each fully selected
+group. The intersection $Z=E\cap W$ loses one in each nonempty
+group. Consequently
+\begin{align}
+ \frac{\dim U}{M}
+   &=\frac1{q-1}\sum_{j=0}^q\widehat\pi_j\min(j,q-1)\to u,\notag\\
+ \frac{\dim Z}{M}
+   &=\frac1{q-1}\sum_{j=0}^q\widehat\pi_j(j-1)_+\to d ,
+                                                     \label{eq:dims}
+\end{align}
+in the preceding concentration sense. The expressions in
+\eqref{eq:occupancy} follow by taking binomial expectations.
+
+\subsection*{The upper edge}
+Conditional on $S$ with these frequencies close to their limits,
+\eqref{eq:plus} and Corollary~\ref{cor:compression} in $W$ give
+$\|Q|_U\|^2<L/H$ except with probability $\e^{-\Omega(n)}$.
+For every $x\in E$ this implies
+\[
+   x^*G_0x=L\|Px\|^2+H\|Q(I-P)x\|^2\le L\|x\|^2 .
+\]
+The weak upper bound is important. A fully selected group has a
+constant direction with eigenvalue exactly $L$.
+
+\subsection*{The lower edge}
+Let $Q'=I-P-Q$, the projection onto the orthogonal complement
+of $V$ in $W$. On $E$ write
+\begin{align*}
+ C_E&=(H-e)I_E+(L-H)(P_E P P_E)|_E\succeq(L-e)I_E,\\
+ (G_0)_S-eI_E&=C_E-H(P_EQ'P_E)|_E ,
+\end{align*}
+identifying $E$ with the selected coordinate space. Extend
+$C_E^{-1}$ by zero off $E$, and on $W$ put
+\begin{equation}\label{eq:B}
+       B=H(I-P)P_E C_E^{-1}P_E(I-P)|_W .
+\end{equation}
+Conjugating the second identity by $C_E^{-1/2}$ shows that
+$(G_0)_S\succ eI_E$ is equivalent to
+$\|\sqrt H Q'P_E C_E^{-1/2}\|^2<1$. Taking the adjoint gives
+the equivalent test
+\begin{equation}\label{eq:lower}
+       \sup_{\substack{v\in\ran Q'\\\|v\|=1}}v^*Bv<1 .
+\end{equation}
+This calculation treats every selected coefficient vector, so it
+also excludes a kernel in the selected Gram matrix.
+
+For a group with $j>0$ selected coordinates, the block of
+$P_E P P_E$ on those coordinates is $\one_j\one_j^*/q$.
+The selected zero-sum vectors are unchanged by $I-P$. The unit
+constant vector on the selected coordinates has image under $I-P$
+of squared norm $1-j/q$, orthogonal to the zero-sum vectors.
+It follows from \eqref{eq:B} that on the $q-1$ dimensions of $W$
+in this group the nonzero eigenvalues are
+\begin{equation}\label{eq:local}
+ \begin{array}{cl}
+ \text{Eigenvalue}&\text{Multiplicity}\\ \hline
+ H/(H-e)& (j-1)_+\\[2pt]
+ \displaystyle\frac{H(q-j)}{(H-e)(q-j)+(L-e)j}
+       & 1\quad\text{if }1\le j<q .
+ \end{array}
+\end{equation}
+The remaining directions have eigenvalue zero. An empty group
+contributes only zeros and for $j=q$ the second row is absent.
+
+Conditional on the selected set, $\ran Q'$ is Haar in $W$ with
+codimension $m-N$. Apply Lemma~\ref{lem:avoid} with $C=B$ and
+$w=w_-$. By \eqref{eq:lower-weight} and \eqref{eq:local},
+$w_-\lambda_{\max}(B)\le w_-H/(H-e)<1$, uniformly in the set.
+Thus $\|D^{-1}\|$ is bounded. Each eigenvalue $\lambda$ contributes
+\[
+ \frac{1-w_-}{1-w_-\lambda}
+      =(1-w_-)\left(1+\frac{w_-\lambda}{1-w_-\lambda}\right)
+\]
+to $\tr D^{-1}$. Substitution of \eqref{eq:local} gives
+\[
+ \frac{m-N-\tr D^{-1}}{M}\to\Delta_-
+\]
+whenever $\widehat\pi_j\to\pi_j$ for all $j$. The expression is
+affine in the frequencies, with finite fixed coefficients.
+Consequently the margin stays positive and bounded away from
+zero on a sufficiently small fixed neighborhood, proving
+\eqref{eq:lower} except with probability $\e^{-\Omega(n)}$.
+The two conditional bounds hold for complementary projections.
+A union bound suffices to impose them on the same selected set.
+
+\subsection*{Remainders, selection and column normalization}
+For arbitrary $n=qN+s$, $0\le s<q$, apply this construction with
+$m-s$ rows on the first $qN$ columns and take the orthogonal direct
+sum with $I_s$. The ratios $(m-s)/(qN)$ and $(k-j)/(qN)$ tend
+to $\gamma,p$ for all $0\le j\le s$. Conditional on any specified
+subset of $j$ of the last $s$ columns being exactly the ones selected
+there, the first part is a uniform $(k-j)$-subset. The last part
+only adds eigenvalues equal to one.
+
+For a given random subspace write $W_j$ for the conditional
+probability over the first part of a violation of either unnormalized
+bound at sample size $k-j$. Averaging first over the sets and then
+over the subspace in the estimates just obtained gives
+$\E\sum_{j=0}^s W_j\le\e^{-\alpha n}$ for some fixed $\alpha>0$.
+There are only finitely many possible remainders and shifts.
+By Markov's inequality, with probability tending to one all $W_j$
+are at most $\e^{-\alpha n/2}$.
+
+For a coordinate $i$ in the main block put
+$v_i=(I-P)e_i/\sqrt{1-1/q}$. Its column squared norm is
+\[
+        L/q+H(1-1/q)\|Qv_i\|^2 .
+\]
+For fixed unit $v\in W$ the variable $\|Qv\|^2$ has the law of
+$X/(X+Y)$ for independent chi-squares of degrees
+$r_0=m-s-N$ and $M-r_0$, by normalizing a standard Gaussian
+vector in $W$. Both degrees grow linearly in $n$. The identity
+$\E\e^{tX}=(1-2t)^{-r_0/2}$ gives
+$\Pr\{|X/r_0-1|>\epsilon\}\le2\e^{-r_0\epsilon^2/8}$
+for $0<\epsilon<1$, and similarly for $Y$. Taking
+$\epsilon=n^{-1/4}$ and a union bound over the columns yields
+\[
+ \max_i\left|\|Qv_i\|^2-r_0/M\right|=O(n^{-1/4})
+\]
+with probability tending to one. Since $r_0/M\to b$ and
+$L/q+H(1-1/q)b=1$, all squared norms are $1+o(1)$ uniformly.
+This step needs no rate of convergence for the dimension ratios.
+
+Choose a deterministic subspace at each sufficiently large dimension
+satisfying both the conditional probability bounds and the norm
+bound. Right multiply by the inverse square root of the diagonal
+matrix of squared column norms. This preserves row rank. Once
+the norm errors are below $\eta$, congruence and the Rayleigh
+quotient put every previously successful main block in the interval
+$[e/(1+\eta),L/(1-\eta)]$. Now \eqref{eq:normalized} and averaging
+over the last $s$ columns give the asserted success probability.
+
+Finally the change of the row Gram matrix in operator norm is
+$o(1)$, since the squared operator norm before normalization
+is bounded and the diagonal rescaling converges uniformly to one.
+The last $s$ rows contribute $o(1)$ to the normalized trace norm.
+Using \eqref{eq:G0}, its limiting defect is therefore
+\[
+      (c-L)/q+(\gamma-1/q)(H-c)=2(c-L)/q
+\]
+by \eqref{eq:weights}. This proves \eqref{eq:defect}.
+\end{proof}
+
+\section{Exact comparisons and a second lower bound}\label{sec:cert}
+
+\begin{table}[ht]
+\caption{Parameters for Proposition~\ref{prop:construct}. The last
+two columns are strict lower bounds for $10^6\Delta_+$ and
+$10^6\Delta_-$ respectively. All entries are exact.}
+\label{tab:weights}
+\centering
+\begin{tabular}{crrrrrr}
+\hline
+Case & $L$ & $e$ & $w_+$ & $w_-$ & Upper & Lower\\
+\hline
+A & 1.99817  & 0.000804 & 0.90736 & 0.989 & 125 & 90\\
+B & 1.99645  & 0.00351  & 0.71203 & 0.982 & 9.76 & 97\\
+C & 1.9886   & 0.0115   & 0.82379 & 0.959 & 13.5 & 406\\
+D & 1.983664 & 0.01638  & 0.805   & 0.952 & 6.40 & 120\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Use Table~\ref{tab:weights} with the corresponding rows of
+Table~\ref{tab:pairs}. Equations \eqref{eq:weights} and
+\eqref{eq:occupancy} determine the other inputs. Substitution gives
+$0<e<L<c<H$, $0<b<1$ and the strict bounds in
+Table~\ref{tab:weights}, with $0<w_+<L/H$, $0<w_-<1$ and
+$H(1-w_-)>e$. The two inequalities in \eqref{eq:normalized}
+hold for $\eta=10^{-7}$. To check the tight-frame comparison let
+$t=p(c-2)$. In all four rows,
+\begin{equation}\label{eq:square}
+ 0<t<\delta_0<\delta_0+g<1,\qquad
+       (\delta_0+g-t)^2<4p(1-p)(c-1)<(1-t)^2.
+\end{equation}
+Thus $\delta_0+g<\delta_*<1$.
+
+The program \texttt{verify\_separation.py} checks these rational
+inequalities, including the signs before squaring in
+\eqref{eq:square}. It also forms the matrix
+\eqref{eq:B} locally for every subset of each group.
+Inverting $I-w_-B$ on the full group and subtracting the contribution
+$1$ of the constant vector gives the trace on the zero-sum space.
+The program checks this against \eqref{eq:local} for each subset.
+Weighting a particular subset of size $j$ by $p^j(1-p)^{q-j}$
+then recovers \eqref{eq:minus}. These are limiting weights from
+\eqref{eq:occupancy}. The finite selection law throughout the proof
+is uniform at fixed size.
+
+Proposition~\ref{prop:construct} proves \eqref{eq:good} and the
+strictly positive limiting defect. The real frame has the same
+Gram eigenvalues over $\C$. Proposition~\ref{prop:tight} proves
+\eqref{eq:bad}. All parameter tests are strict and continuous
+near each row. Keeping $q,L,e,w_+,w_-,\eta,\delta_0$ fixed and
+recomputing $b,H,u,d,\pi_j$ and $\delta_*$ at the new ratios proves
+the neighborhood assertion.
+\end{proof}
+
+To reproduce the comparisons, run the following command in the
+directory containing the manuscript. It uses the Python standard
+library and was tested with Python 3.13.1.
+\begin{verbatim}
+python -B -I verify_separation.py
+\end{verbatim}
+The output gives rational lower bounds on both margins and the gap,
+then confirms the interval bounds in the appendix. The last line must
+read \texttt{All exact comparisons passed.}
+
+\subsection*{A simpler test for case B at a larger tolerance}
+For the ratios and frame weights of case B one can dispense with
+the weighted trace at the cost of a weaker bound. Here we prove
+\eqref{eq:good} for $\delta=0.9982$. The gap to $\delta_*$ is
+still greater than $0.00172$.
+
+Apply Corollary~\ref{cor:compression} to $\ran Q'$ and $Z=E\cap W$
+of \eqref{eq:dims} with $A=0.0027$. Direct substitution gives
+\[
+                   \UU(1-b,d,1-A,0.97171)>0.00056 .
+\]
+Thus $\|Qv\|^2\ge A\|v\|^2$ for all $v\in Z$ except on an event
+of exponentially small probability. Write $x=v+t$ orthogonally
+in $E$, with $v\in Z$ and $t$ constant on the selected positions
+of each group and zero elsewhere. Put
+$\alpha=\|Px\|$, $\beta=\|Qx\|$. In each nonempty group the fraction
+$j/q$ is at least $1/q$, so
+\[
+ \|t\|^2\le q\alpha^2,\qquad
+ \|(I-P)t\|^2\le(q-1)\alpha^2,\qquad
+ \sqrt A\|v\|\le\beta+\sqrt{q-1}\,\alpha.
+\]
+By weighted Cauchy--Schwarz,
+\[
+ \|x\|^2\le\left(\frac qL+
+             \frac{H^{-1}+(q-1)L^{-1}}A\right)
+                      (L\alpha^2+H\beta^2).
+\]
+The reciprocal of the parenthesis exceeds $0.00182$.
+After the same normalization the lower bound exceeds $0.0018$.
+The upper bound follows again from \eqref{eq:plus}. The remainder
+and deterministic selection arguments are unchanged. The smaller
+tolerance $0.9965$ in Table~\ref{tab:pairs} uses the weighted
+calculation.
+
+\appendix
+\section{A limitation of the two sufficient tests}\label{app:limit}
+
+The smallest tolerance in Table~\ref{tab:pairs} is $0.98367$.
+We now bound the improvement possible within the two sufficient
+tests of Proposition~\ref{prop:construct}.
+
+\begin{proposition}\label{prop:limit}
+Let $0<p<\gamma\le1/2$ and let $q$ be any integer with $q\gamma>1$.
+Keep $b,H$ as in \eqref{eq:weights}, with $0<L<H$, and $u,d,\pi_j$
+as in \eqref{eq:occupancy}. Suppose $0\le\delta<\delta_*$ and
+$\delta\le0.98$. There are no parameters satisfying all of
+\begin{align*}
+ &0<e<L,\quad L\le1+\delta,\quad e\ge1-\delta,\\
+ &0<w_+<R,\quad \UU(b,u,R,w_+)>0,\qquad R=(1+\delta)/H,
+\end{align*}
+and \eqref{eq:lower-weight}--\eqref{eq:minus}.
+\end{proposition}
+
+The test in the proposition even allows $R$ to increase from $L/H$
+to $(1+\delta)/H$, which only increases $\UU$ at fixed $w_+$.
+It also omits the normalization loss.
+
+\begin{proof}
+Write $z=1+\delta$. We have $2\le c<q$, $z\le1.98<c$ and
+$H\ge(q-z)/(q\gamma-1)>z$. The case $\delta=0$ contradicts
+$e<L$. Otherwise there is a unique $r\in(0,p)$ with
+\begin{equation}\label{eq:r}
+ z=(\sqrt{1-r}+\sqrt{r(c-1)})^2,\qquad
+ r=\gamma(\sqrt{z(1-\gamma)}-\sqrt{1-\gamma z})^2 .
+\end{equation}
+Indeed the first expression increases strictly up to $r=\gamma$
+in this range and at $p$ it exceeds $z$. The second formula is
+its inverse on this branch. As $z\ge1+2\sqrt{r(1-r)}$ we have
+$r<0.401$.
+
+\subsection*{Eliminating large groups}
+For $0<w<R$ the upper test requires
+\[
+                (1-w)\left(1+\frac{uw}{R-w}\right)<1-b.
+\]
+If $R\le u$ the left side is at least one. When $R>u$,
+differentiation gives the minimizer and minimum
+\[
+    w=R-\sqrt{\frac{uR(1-R)}{1-u}},\qquad
+    \left(\sqrt{uR}+\sqrt{(1-u)(1-R)}\right)^2 .
+\]
+Writing $R,u,b$ as squared sines of angles in $(0,\pi/2)$,
+this minimum is the squared cosine of the difference of the first
+two angles. Thus the first angle exceeds the sum of the other
+two. In particular $b+u<1$ and
+\begin{equation}\label{eq:angle}
+ R>r_+(b,u),\qquad
+           u<(\sqrt{R(1-b)}-\sqrt{b(1-R)})^2 ,
+\end{equation}
+where $r_+(x,y)=(\sqrt{x(1-y)}+\sqrt{y(1-x)})^2$ increases in
+both arguments for $x+y<1$.
+
+The right side of the second inequality increases for $R>b$.
+Insert $R\le z(q\gamma-1)/(q-z)<1$. By \eqref{eq:r} the resulting
+upper bound on $u$ is $q(q-c)r/((q-1)(q-z))$. Therefore
+\[
+          r-\frac{r^q}q<p-\frac{p^q}q<\frac{r(q-c)}{q-z},
+\]
+using $p>r$ and monotonicity. Rearranging gives
+\begin{equation}\label{eq:cz}
+                    c-z<(1-z/q)r^{q-1}.
+\end{equation}
+The function $z+(1-z/q)r^{q-1}$ is increasing in $z$. Hence
+\[
+             c<c_1(q):=1.98+(1-1.98/q)\,0.401^{q-1}.
+\]
+For $q=5$ this is below $2$. For $q\ge6$ even $1.98+0.401^5<2$.
+It remains to treat $q=3,4$.
+
+\subsection*{Restricting the sampling ratio and the lower edge}
+Write \eqref{eq:cz} equivalently as
+\[
+   (\sqrt{(c-1)(1-r)}-\sqrt r)^2
+                 <\frac{(q-c)r^{q-1}}{q-r^{q-1}}.
+\]
+The left side increases with $c$ and decreases with $r$, and the
+right side has the opposite monotonicities. The inequality fails
+at $c=2,\ r=p_0$ for both rows below, so $p>r>p_0$.
+\[
+ \begin{array}{crrc}
+ q & p_0 & \lambda_0 & b_{\max}\\ \hline
+ 3 & 0.353  & 0.0092 & 1/4\\
+ 4 & 0.3819 & 0.0097 & 1/3
+ \end{array}
+\]
+Put $s=1-w_-$, $\lambda=e/H$, $k_0=L/H$. We have
+$s>\lambda$, $k_0>\lambda$ and
+\[
+ \lambda\ge (2-z)R/z>r_+(b,u)/99 .
+\]
+Here $b\le b_{\max}=(q-2)/(2(q-1))$. For lower bounds take
+$b_0=(q/c_1(q)-1)/(q-1)$ and $u_0=(qp_0-p_0^q)/(q-1)$.
+By \eqref{eq:angle} and monotonicity,
+$r_+(b,u)\ge r_+(b_0,u_0)>99\lambda_0$.
+All comparisons with square roots here are checked by rational
+squaring after the signs have been tested.
+
+\subsection*{Excluding the lower test}
+The lower test \eqref{eq:minus} requires $b>\Phi$, where
+\[
+ \Phi=s+(1-s)\left[
+   \frac{d s}{s-\lambda}+\frac{s}{q-1}\sum_{j=1}^{q-1}
+     \frac{\pi_j(q-j)}{(s-\lambda)(q-j)+(k_0-\lambda)j}\right].
+\]
+In particular $\lambda_0<\lambda<s<b$. Replacing $\lambda$ by
+$\lambda_0$ and $k_0$ by $1$ can only decrease $\Phi$. We may also
+lower $p$ to $p_0$ for a lower bound. Indeed, after division by
+$s/(q-1)$ the bracket is the expectation of a function of the
+binomial count $j$. Its value is zero for $j=0$ and is between
+$(j-1)/(s-\lambda)$ and $j/(s-\lambda)$ for $1\le j\le q$.
+It is therefore nondecreasing in $j$, and the counts at the two
+probabilities couple monotonically using the same uniform variables.
+
+Evaluate $d,\pi_j$ at $p_0$ from now on. For $s\le T$ set
+\begin{align*}
+ m_T&=1-d+\frac{1-T}{q-1}\sum_{j=1}^{q-1}
+          \frac{\pi_j(q-j)}{(T-\lambda_0)(q-j)+(1-\lambda_0)j},\\
+ B&=d\lambda_0(1-\lambda_0).
+\end{align*}
+In the sum we may decrease $1-s$ to $1-T$ and increase each
+denominator by using $T$ for $s$. Expanding the other terms gives
+\[
+                \Phi\ge d(1-\lambda_0)+m_Ts+\frac{B}{s-\lambda_0}.
+\]
+Take $T$ equal to the right endpoint in each of the following
+intervals. The entries are strict lower bounds on $\Phi$.
+\[
+ \begin{array}{cccc}
+ q & \lambda_0<s\le0.07 & 0.07\le s\le0.1 & 0.1\le s\le b_{\max}\\ \hline
+ 3 & 0.262 & 0.274 & 0.290\\
+ 4 & 0.334 & 0.337 & 0.342
+ \end{array}
+\]
+On the first interval use
+$m_Ts+B/(s-\lambda_0)\ge m_T\lambda_0+2\sqrt{m_TB}$.
+On each of the other two intervals the left endpoint $a$ satisfies
+$m_T(a-\lambda_0)^2>B$, so the bound increases and may be evaluated
+at $a$. These comparisons are verified in
+\texttt{verify\_separation.py} on the full intervals. Every entry
+exceeds $b_{\max}$, contradicting $b>\Phi$.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{BMW} Alexander Barg, Arya Mazumdar and Rongrong Wang,
+\emph{Restricted isometry property of random subdictionaries},
+IEEE Trans. Inform. Theory \textbf{61} (2015), no.~8, 4440--4450.
+\doi{10.1109/TIT.2015.2448658}.
+
+\bibitem{G85} Yehoram Gordon,
+\emph{Some inequalities for Gaussian processes and applications},
+Israel J. Math. \textbf{50} (1985), 265--289.
+\doi{10.1007/BF02759761}.
+
+\bibitem{G88} Yehoram Gordon,
+\emph{On Milman's inequality and random subspaces which escape
+through a mesh in $\mathbb R^n$}, in \emph{Geometric Aspects of
+Functional Analysis} (J. Lindenstrauss and V. D. Milman, eds.),
+Lecture Notes in Math., vol.~1317, Springer, Berlin, 1988,
+pp.~84--106. \doi{10.1007/BFb0081737}.
+
+\bibitem{HGMZ} Marina Haikin, Matan Gavish, Dustin G. Mixon and Ram Zamir,
+\emph{Asymptotic frame theory for analog coding},
+Found. Trends Commun. Inf. Theory \textbf{18} (2021), no.~4, 526--645.
+\doi{10.1561/0100000125}. Numbering as in
+\href{https://arxiv.org/abs/2108.12618}{arXiv:2108.12618}.
+
+\bibitem{HZG} Marina Haikin, Ram Zamir and Matan Gavish,
+\emph{Random subsets of structured deterministic frames have MANOVA spectra},
+Proc. Natl. Acad. Sci. USA \textbf{114} (2017), no.~26, E5024--E5033.
+\doi{10.1073/pnas.1700203114}.
+
+\bibitem{EWB} Marina Haikin, Ram Zamir and Matan Gavish,
+\emph{Frame moments and Welch bound with erasures},
+in \emph{2018 IEEE International Symposium on Information Theory},
+IEEE, 2018, pp.~2057--2061. \doi{10.1109/ISIT.2018.8437468}.
+\href{https://arxiv.org/abs/1801.04548}{arXiv:1801.04548}.
+
+\bibitem{J} Kenan Jiang,
+\emph{The statistical restricted isometry threshold for unit norm
+tight frames}, \href{https://github.com/LabmemJiang/math/tree/main/statistical-rip}
+{preprint} (2026).
+
+\bibitem{Ku} Dmitriy Kunisky,
+\emph{Generic MANOVA limit theorems for products of projections},
+\href{https://arxiv.org/abs/2301.09543}{arXiv:2301.09543} (2023).
+
+\bibitem{McD} Colin McDiarmid, \emph{On the method of bounded differences},
+in \emph{Surveys in Combinatorics, 1989} (J. Siemons, ed.),
+London Math. Soc. Lecture Note Ser., vol.~141, Cambridge University Press,
+Cambridge, 1989, pp.~148--188. \doi{10.1017/CBO9781107359949.008}.
+
+\end{thebibliography}
+\end{document}
